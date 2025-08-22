@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>熊出没角色介绍</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 背景音乐 -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+     您的浏览器不支持音频播放。
+    </audio>
+    
+    <!-- 音乐控制按钮 -->
+    <button id="musicControl" class="music-btn">
+        <i class="fas fa-volume-up"></i>
+    </button>
+    
+    <!-- 页面标题 -->
+    <header>
+        <h1 class="site-title">熊出没角色介绍</h1>
+        <p class="site-subtitle">探索森林里的奇妙伙伴们</p>
+    </header>
+    
+    <!-- 角色选择器 -->
+    <div class="character-selector">
+        <div class="selector-dots">
+            <!-- 动态生成的选择点将在这里 -->
+        </div>
+    </div>
+    
+    <!-- 主要内容区 -->
+    <main class="character-container">
+        <!-- 角色卡片将通过JS动态生成 -->
+    </main>
+    
+    <!-- 导航按钮 -->
+    <button class="nav-btn prev-btn" id="prevBtn">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+    <button class="nav-btn next-btn" id="nextBtn">
+        <i class="fas fa-chevron-right"></i>
+    </button>
+    
+    <script>
+        // 角色数据
+        const characters = [
+            {
+                name: "蹦蹦",
+                species: "松鼠",
+                description: "蹦蹦是一只活泼好动的松鼠，总是充满活力，喜欢收集坚果，是森林里的消息通。",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/0ff5ec4390bf4a10a344e457cd81582d.jpg~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1756460165&x-signature=GqXDZtKBWuV7KrmIlPcBFHCJFBk%3D"
+            },
+            {
+                name: "光头强",
+                species: "人类",
+                description: "光头强是一位伐木工，虽然经常想砍树，但内心善良，与森林里的动物们有着复杂的关系。",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/e248895c4e2347efbd86f2fa76e35015.png~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1756460165&x-signature=438Hccdpn1zHbAlxD4L3jRhKbHE%3D"
+            },
+            {
+                name: "吉吉国王",
+                species: "猴子",
+                description: "吉吉国王是一只骄傲自大但又有点可爱的猴子，总认为自己是森林里的国王，有一个忠诚的跟班毛毛。",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/f9d3f34a1448482b9fd50df0d44bc61d.png~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1756460165&x-signature=IQErKb%2BlQKgR095fh0mkkc1OXyA%3D"
+            },
+            {
+                name: "熊大",
+                species: "熊",
+                description: "熊大是森林的守护者，聪明勇敢，责任感强，总是能想出办法阻止光头强砍树，保护森林家园。",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/d1b7dc7bf96d44f28fcfc342430e18c0.png~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1756460165&x-signature=AhjM%2B%2FbBF9EncRdnAAhuj6w7Nj0%3D"
+            },
+            {
+                name: "毛毛",
+                species: "猴子",
+                description: "毛毛是吉吉国王的忠实跟班，总是紧随吉吉左右，虽然有时候有点笨，但对吉吉非常忠诚。",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/af99f906a89647a9b1065b42371c4ecc.jpg~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1756460165&x-signature=wEicdcaA28v%2BSNskYFxD7sb6ekY%3D"
+            },
+            {
+                name: "涂涂",
+                species: "猫头鹰",
+                description: "涂涂是一只有点迷糊的猫头鹰，经常忘记事情，但飞行技术不错，是森林里的夜间巡逻员。",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/1193150afb6f4e6d985279f34843a8d7.jpg~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1756460165&x-signature=6tNSd8Gmd5wPlPslSIN%2BkT6ymDI%3D"
+            },
+            {
+                name: "熊二",
+                species: "熊",
+                description: "熊二是熊大的弟弟，性格憨厚可爱，有点贪吃，但非常勇敢，总是和熊大一起保护森林。",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/24f84cc86fed489589f5162fb9cfb87e.jpg~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1756460165&x-signature=6gkU3kjYmmD%2F5xW0FKxhaSp4xWk%3D"
+            },
+            {
+                name: "萝卜头",
+                species: "土拨鼠",
+                description: "萝卜头是一只喜欢吃萝卜的土拨鼠，擅长挖洞，性格活泼开朗，是森林里的挖掘高手。",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/2e37d3fa26ab493784dbdb4a916911ac.jpg~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1756460165&x-signature=Ur9zdMD%2B14aJqATa3Rl8Uz%2FLNpc%3D"
+            }
+        ];
+        
+        // 当前显示的角色索引
+        let currentIndex = 0;
+        
+        // DOM元素
+        const container = document.querySelector('.character-container');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dotsContainer = document.querySelector('.selector-dots');
+        const musicControl = document.getElementById('musicControl');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        
+        // 初始化角色卡片和选择点
+        function init() {
+            // 创建角色卡片
+            characters.forEach((char, index) => {
+                const card = createCharacterCard(char, index);
+                container.appendChild(card);
+                
+                // 创建选择点
+                const dot = document.createElement('button');
+                dot.classList.add('dot');
+                dot.setAttribute('data-index', index);
+                if (index === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToIndex(index));
+                dotsContainer.appendChild(dot);
+            });
+            
+            // 显示初始角色
+            showCharacter(currentIndex);
+            
+            // 添加事件监听器
+            prevBtn.addEventListener('click', showPreviousCharacter);
+            nextBtn.addEventListener('click', showNextCharacter);
+            musicControl.addEventListener('click', toggleMusic);
+            
+            // 键盘导航
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') showPreviousCharacter();
+                if (e.key === 'ArrowRight') showNextCharacter();
+            });
+            
+            // 自动播放音乐
+            backgroundMusic.play().catch(e => {
+                console.log('音乐自动播放失败，需要用户交互:', e);
+            });
+        }
+        
+        // 创建角色卡片
+        function createCharacterCard(character, index) {
+            const card = document.createElement('div');
+            card.classList.add('character-card');
+            card.setAttribute('data-index', index);
+            
+            card.innerHTML = `
+                <div class="character-image-container">
+                    <img src="${character.image}" alt="${character.name}" class="character-image">
+                </div>
+                <div class="character-info">
+                    <h2 class="character-name">${character.name}</h2>
+                    <p class="character-species">${character.species}</p>
+                    <p class="character-description">${character.description}</p>
+                </div>
+            `;
+            
+            return card;
+        }
+        
+        // 显示指定索引的角色
+        function showCharacter(index) {
+            // 隐藏所有角色
+            document.querySelectorAll('.character-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // 显示当前角色
+            const currentCard = document.querySelector(`.character-card[data-index="${index}"]`);
+            currentCard.classList.add('active');
+            
+            // 更新选择点状态
+            document.querySelectorAll('.dot').forEach(dot => {
+                dot.classList.remove('active');
+            });
+            document.querySelector(`.dot[data-index="${index}"]`).classList.add('active');
+            
+            currentIndex = index;
+        }
+        
+        // 显示上一个角色
+        function showPreviousCharacter() {
+            currentIndex = (currentIndex - 1 + characters.length) % characters.length;
+            showCharacter(currentIndex);
+        }
+        
+        // 显示下一个角色
+        function showNextCharacter() {
+            currentIndex = (currentIndex + 1) % characters.length;
+            showCharacter(currentIndex);
+        }
+        
+        // 跳转到指定索引
+        function goToIndex(index) {
+            showCharacter(index);
+        }
+        
+        // 切换音乐播放状态
+        function toggleMusic() {
+            if (backgroundMusic.paused) {
+                backgroundMusic.play();
+                musicControl.innerHTML = '<i class="fas fa-volume-up"></i>';
+            } else {
+                backgroundMusic.pause();
+                musicControl.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            }
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
